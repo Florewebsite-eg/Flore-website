@@ -720,14 +720,60 @@ footer{position:relative}
 .logo-mk{position:relative; display:inline-flex; flex:none}
 .logo-hat{position:absolute; top:-11px; right:-9px; width:21px; height:21px; transform:rotate(18deg); transform-origin:20% 90%; animation:fl-wob 4.5s ease-in-out infinite}
 .fl-berry{transform-box:fill-box; transform-origin:center; animation:fl-berry 3s ease-in-out infinite}
-.fl-snow-toggle{position:fixed; right:22px; bottom:88px; z-index:55; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:rgba(14,26,19,.88); color:var(--gold-l); font-size:18px; line-height:1; cursor:pointer; display:grid; place-items:center; backdrop-filter:blur(6px); transition:transform .25s ease, opacity .25s ease}
-.fl-snow-toggle:hover{transform:scale(1.08)}
-.fl-snow-toggle[aria-pressed="false"]{opacity:.6}
-.fl-calm .snow, .fl-calm .fl-lights, .fl-calm .logo-hat{display:none}
 nav a, header .btn{white-space:nowrap}
 @media (min-width:901px) and (max-width:1280px){ nav{gap:clamp(12px,1.5vw,22px)} nav a{letter-spacing:.1em} header .btn{padding:11px 16px} }
 @media (max-width:640px){ .fl-lights{height:56px} .snow i:nth-child(n+14){display:none} }
 @media (prefers-reduced-motion:reduce){ .snow, .fl-lights .bulb, .logo-hat, .fl-berry{animation:none} .snow{display:none} }
+</style>
+<style>
+/* ===== Compact sizing: smaller cards, tighter spacing, always-visible carousel cards ===== */
+section{padding-top:80px; padding-bottom:80px}
+.sec-head{margin-bottom:40px}
+#collection .grid-4{grid-template-columns:repeat(auto-fit,minmax(240px,330px))}
+#collection .product-art{aspect-ratio:5/4}
+#roses .product-art{height:260px}
+.product-body{padding:18px 20px 20px}
+.product-body h3{font-size:21px}
+.product-body p{font-size:14px; margin-bottom:14px}
+#roses .rc-track{gap:22px}
+#roses .rc-track .product-card{flex-basis:calc((100% - 44px) / 3)}
+@media (max-width:900px){ #roses .rc-track .product-card{flex-basis:calc((100% - 22px) / 2)} }
+@media (max-width:640px){
+  section{padding:56px 16px}
+  .sec-head{margin-bottom:28px}
+  #collection .grid-4{grid-template-columns:minmax(0,310px)}
+  #collection .product-art{aspect-ratio:6/5}
+  #roses .product-art{height:200px}
+  #roses .rc-track .product-card{flex-basis:72%}
+  #roses .rc-track{gap:14px}
+  .cz-group{padding:22px 18px 24px; margin-bottom:16px}
+  .cz-group h3{font-size:24px}
+  .cz-options{gap:8px}
+  .cz-chip{padding:7px 12px; font-size:13px}
+  .cz-hint{margin-bottom:14px}
+  .hero{padding-top:84px; padding-bottom:90px}
+}
+</style>
+<style>
+/* ===== Back to top ===== */
+.fl-top{position:fixed; right:22px; bottom:88px; z-index:55; width:44px; height:44px; border-radius:50%; border:0; padding:0; cursor:pointer; background:rgba(14,26,19,.92); color:var(--gold-l); display:grid; place-items:center; backdrop-filter:blur(6px); box-shadow:0 8px 20px rgba(0,0,0,.3); opacity:0; transform:translateY(14px) scale(.9); pointer-events:none; transition:opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1)}
+.fl-top.show{opacity:1; transform:none; pointer-events:auto}
+.fl-top:hover{transform:translateY(-3px)}
+.fl-top svg{position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg)}
+.fl-top .trk{fill:none; stroke:rgba(194,161,90,.28); stroke-width:2}
+.fl-top .bar{fill:none; stroke:#E8C778; stroke-width:2; stroke-linecap:round; stroke-dasharray:119.4; stroke-dashoffset:119.4}
+.fl-top .arr{position:relative; width:16px; height:16px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; transform:none}
+@media (prefers-reduced-motion:reduce){ .fl-top{transition:none} }
+</style>
+<style>
+/* ===== Smoother carousel ===== */
+#roses .rc-track{scroll-behavior:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch}
+#roses .rc-track .product-card{box-shadow:0 10px 22px rgba(0,0,0,.28)}
+#roses .rc-track .product-card:hover{box-shadow:0 14px 28px rgba(0,0,0,.34)}
+#roses.rc-moving .rc-track{scroll-snap-type:none}
+#roses.rc-moving .product-card, #roses.rc-moving .product-card *{transition:none !important; pointer-events:none}
+#roses.rc-moving .product-art::after{display:none}
+#roses .rc-btn{will-change:transform}
 </style>
 </head>
 <body>
@@ -1654,7 +1700,7 @@ document.querySelectorAll('.cz-chip,.cz-box-chip').forEach(function(c){
   var grid = sec.querySelector('.grid-4'); if(!grid) return;
   var cards = grid.querySelectorAll('.product-card'); if(!cards.length) return;
   var wrap = document.createElement('div'); wrap.className = 'rc';
-  grid.parentNode.insertBefore(wrap, grid); wrap.appendChild(grid); grid.classList.add('rc-track');
+  grid.parentNode.insertBefore(wrap, grid); wrap.appendChild(grid); grid.classList.add('rc-track'); Array.prototype.forEach.call(cards, function(c){ c.classList.remove('rv'); c.style.transitionDelay = ''; });
   function mk(cls, label, ch){ var b = document.createElement('button'); b.type = 'button'; b.className = 'rc-btn ' + cls; b.setAttribute('aria-label', label); b.textContent = ch; wrap.appendChild(b); return b; }
   var prev = mk('rc-prev', 'Previous bouquets', '\u2039'), next = mk('rc-next', 'Next bouquets', '\u203A');
   var actions = document.createElement('div'); actions.className = 'rc-actions';
@@ -1663,8 +1709,26 @@ document.querySelectorAll('.cz-chip,.cz-box-chip').forEach(function(c){
   actions.appendChild(tog); wrap.parentNode.insertBefore(actions, wrap.nextSibling);
   function step(){ var gap = parseFloat(getComputedStyle(grid).columnGap) || 28, w = cards[0].offsetWidth + gap; return w * Math.max(1, Math.round(grid.clientWidth / w)); }
   function upd(){ prev.disabled = grid.scrollLeft <= 2; next.disabled = grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2; }
-  prev.addEventListener('click', function(){ grid.scrollBy({left: -step(), behavior: 'smooth'}); });
-  next.addEventListener('click', function(){ grid.scrollBy({left: step(), behavior: 'smooth'}); });
+  var raf = 0, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; sec.classList.remove('rc-moving'); } }
+  function go(dx){
+    stop();
+    var from = grid.scrollLeft, max = grid.scrollWidth - grid.clientWidth, to = Math.max(0, Math.min(max, from + dx));
+    if(Math.abs(to - from) < 1) return;
+    if(rm){ grid.scrollLeft = to; return; }
+    var t0 = 0, dur = Math.min(800, 420 + Math.abs(to - from) * .3);
+    sec.classList.add('rc-moving');
+    (function f(ts){
+      if(!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      grid.scrollLeft = from + (to - from) * e;
+      if(k < 1) raf = requestAnimationFrame(f); else { raf = 0; sec.classList.remove('rc-moving'); }
+    })(performance.now());
+  }
+  ['pointerdown', 'wheel', 'touchstart'].forEach(function(ev){ grid.addEventListener(ev, stop, {passive: true}); });
+  Array.prototype.forEach.call(grid.querySelectorAll('img'), function(im){ im.decoding = 'async'; });
+  prev.addEventListener('click', function(){ go(-step()); });
+  next.addEventListener('click', function(){ go(step()); });
   grid.addEventListener('scroll', upd, {passive: true}); window.addEventListener('resize', upd);
   tog.addEventListener('click', function(){
     var all = sec.classList.toggle('rc-all');
@@ -1733,8 +1797,6 @@ document.querySelectorAll('.cz-chip,.cz-box-chip').forEach(function(c){
 /* Floré Christmas: gentle snow, string lights, hat, holly, calm toggle */
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement, KEY = 'floreCalm';
-  try{ if(localStorage.getItem(KEY) === '1') root.classList.add('fl-calm'); }catch(e){}
   function snow(el, n, max){
     if(!el || reduce) return;
     var c = document.createElement('div'); c.className = 'snow'; c.setAttribute('aria-hidden', 'true');
@@ -1781,11 +1843,24 @@ document.querySelectorAll('.cz-chip,.cz-box-chip').forEach(function(c){
     new MutationObserver(add).observe(box, {childList: true}); add();
   }
 
-  /* calm toggle: pause all the festive motion */
-  var t = document.createElement('button'); t.type = 'button'; t.className = 'fl-snow-toggle'; t.textContent = '\u2744';
-  function sync(){ var on = !root.classList.contains('fl-calm'); t.setAttribute('aria-pressed', on); t.setAttribute('aria-label', on ? 'Turn off festive animations' : 'Turn on festive animations'); t.title = on ? 'Festive animations: on' : 'Festive animations: off'; }
-  t.addEventListener('click', function(){ root.classList.toggle('fl-calm'); try{ localStorage.setItem(KEY, root.classList.contains('fl-calm') ? '1' : '0'); }catch(e){} sync(); });
-  sync(); document.body.appendChild(t);
+})();
+</script>
+<script>
+/* Back-to-top arrow with scroll ring */
+(function(){
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'fl-top'; b.setAttribute('aria-label', 'Back to top');
+  b.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="19"/><circle class="bar" cx="22" cy="22" r="19"/></svg><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>';
+  document.body.appendChild(b);
+  var bar = b.querySelector('.bar'), tick = false;
+  function upd(){
+    var h = document.documentElement, y = window.pageYOffset || h.scrollTop, m = h.scrollHeight - h.clientHeight;
+    b.classList.toggle('show', y > 700);
+    bar.style.strokeDashoffset = (119.4 * (1 - (m > 0 ? Math.min(1, y / m) : 0))).toFixed(1);
+    tick = false;
+  }
+  window.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive: true});
+  b.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
+  upd();
 })();
 </script>
 </body>
