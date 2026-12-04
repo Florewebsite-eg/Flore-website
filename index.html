@@ -775,9 +775,48 @@ section{padding-top:80px; padding-bottom:80px}
 #roses.rc-moving .product-art::after{display:none}
 #roses .rc-btn{will-change:transform}
 </style>
+<style id="polish">
+.hero-note{z-index:3}
+.skip{position:absolute; left:12px; top:-60px; z-index:200; background:#C2A15A; color:#14251C; padding:10px 18px; font-weight:700; border-radius:4px; transition:top .15s}
+.skip:focus{top:12px}
+.ns{background:#14251C; color:#E8C778; text-align:center; padding:12px 16px; font:500 14px/1.5 system-ui,sans-serif}
+.ns a{text-decoration:underline}
+.fl-offer{position:relative; overflow:hidden}
+.fl-offer::before{content:''; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,rgba(255,243,196,.55) 50%,transparent 70%); transform:translateX(-120%); animation:flshine 4s ease-in-out infinite; pointer-events:none}
+@keyframes flshine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.fl-pct{font:700 13px 'DM Sans','Cairo',sans-serif; font-style:normal; background:#2E7D4F; color:#fff; padding:5px 10px; border-radius:999px; flex:none; animation:flpulse 2.4s ease-in-out infinite; position:relative}
+@keyframes flpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.fl-offer:has(input:not(:checked)) .fl-pct{background:#8a8a80; text-decoration:line-through; animation:none}
+.fl-offer:has(input:not(:checked))::before{animation:none}
+.fl-offer.used{opacity:.75; cursor:default}.fl-offer.used::before,.fl-offer.used .fl-pct{animation:none; display:none}
+.cz-disc{animation:fldisc .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes fldisc{from{opacity:0; transform:translateY(-8px) scale(.96)}to{opacity:1; transform:none}}
+.cz-summary .cz-disc span:last-child{color:#7FD39A}
+html[dir=rtl] .fl-offer{padding:12px 16px 12px 24px}
+@media (prefers-reduced-motion:reduce){.fl-offer::before,.fl-pct,.cz-disc{animation:none}}
+.idea-card .idea-btn{grid-column:1/-1; justify-self:start; white-space:nowrap; margin-top:6px; padding:11px 22px; font-size:13px; background:#14251C; color:#F7F1E6; border:1px solid #C2A15A; box-shadow:none; display:inline-block}
+.idea-card .idea-btn:hover{background:#C2A15A; color:#14251C}
+.fl-open{display:inline-flex; align-items:center; gap:9px; margin:0 0 18px; padding:7px 15px; border-radius:999px; font:600 13px 'DM Sans','Cairo',sans-serif; border:1px solid rgba(194,161,90,.5); color:#F7F1E6; background:rgba(0,0,0,.25)}
+.fl-open i{width:9px; height:9px; border-radius:50%; background:#8a8a80; flex:none}
+.fl-open.on i{background:#3DDC84; animation:flpulse 2s ease-in-out infinite}
+.fl-open.off i{background:#E8705F}
+@media (max-width:900px){ .cz-total[data-pct]:not([data-pct=""])::after{content:'\2212' attr(data-pct); margin-inline-start:8px; font:700 12px 'DM Sans','Cairo',sans-serif; background:#2E7D4F; color:#fff; padding:3px 9px; border-radius:999px; vertical-align:middle} }
+@media (prefers-reduced-motion:reduce){.fl-open i{animation:none}}
+.lang-btn{font:700 14px 'Cairo',system-ui,sans-serif; background:transparent; color:inherit; border:1px solid rgba(194,161,90,.7); border-radius:999px; padding:8px 16px; cursor:pointer; white-space:nowrap; margin-inline:10px}
+.lang-btn:hover{background:rgba(194,161,90,.18)}
+html[lang=ar] body,html[lang=ar] button,html[lang=ar] textarea{font-family:'Cairo',system-ui,sans-serif}
+html[lang=ar] *{letter-spacing:0!important; text-transform:none!important; font-style:normal!important}
+html[lang=ar] :is(h1,h2,h3,h4,.hand,.hero-title,.section-title,.marq .track,.hero-note,.note,.price,.cz-total b){font-family:'Cairo',sans-serif!important}
+html[lang=ar] .hero-title{line-height:1.3}
+html[lang=ar] :is(.section-title,.sec-head h2){line-height:1.4}
+html[lang=ar] :is(.rc-track,.marq .track){direction:ltr}
+html[lang=ar] .rc-track>*{direction:rtl}
+</style>
 </head>
 <body>
 <script>window.BLOOM_PHOTOS=[];</script>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><div class="ns">Please enable JavaScript to browse and build boxes — or order directly on <a href="https://wa.me/201233380667">WhatsApp</a>.</div></noscript>
 <div class="wrap" id="top">
 
   <div class="xbar"><span class="sleigh">🛷</span><span id="xtxt"></span></div>
@@ -796,7 +835,7 @@ section{padding-top:80px; padding-bottom:80px}
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span></button>
     <a class="btn wa-link" href="https://wa.me/201233380667?text=Hi%20Flor%C3%A9%21%20I%E2%80%99d%20like%20to%20order%20flowers" target="_blank" rel="noopener">Order Your Bouquet</a>
   </header>
-  <main>
+  <main id="main">
 
   <section class="hero" style="padding-bottom:70px">
     <div class="hero-text">
@@ -942,7 +981,7 @@ section{padding-top:80px; padding-bottom:80px}
       <span class="hand">your box, your rules</span>
       <h2 class="section-title">Build Your <em>Own</em> Box</h2>
       <p class="section-sub">Choose your flowers, your chocolate and your box — composed exactly the way you imagine it.</p>
-      <label class="fl-offer"><input type="checkbox" id="cz-first" checked><span class="fl-offer-tick" aria-hidden="true"></span><span><b>Welcome offer · 10% off your first order</b><small>Applied automatically below — tap to remove</small></span></label>
+      <label class="fl-offer"><input type="checkbox" id="cz-first" checked><span class="fl-offer-tick" aria-hidden="true"></span><span><b>Welcome offer · 10% off your first order</b><small>First order only · we verify your number on WhatsApp</small></span></label>
     </div>
     <div class="customizer">
       <div class="cz-form">
@@ -1116,6 +1155,8 @@ section{padding-top:80px; padding-bottom:80px}
       <details><summary>Can I send flowers without my name on them?</summary><p>Tell us on WhatsApp that you’d like the gift to be anonymous and we’ll arrange it.</p></details>
       <details><summary>How much is delivery, and do you deliver to my area?</summary><p>Send us the address on WhatsApp. We’ll confirm the area and the fee before you pay.</p></details>
       <details><summary>How can I pay?</summary><p>We’ll share the payment options when we confirm your order.</p></details>
+      <details><summary>What if a flower isn’t available?</summary><p>We’ll tell you on WhatsApp and suggest the closest alternative in colour and style before changing anything.</p></details>
+      <details><summary>How do I keep my flowers fresh?</summary><p>Trim the stems at an angle, put the flowers in clean cool water, keep them away from direct sun and heat, and change the water every day or two.</p></details>
       <details><summary>Can I change or cancel my order?</summary><p>Message us as soon as possible and we’ll do our best — arrangements are made fresh, so earlier is easier.</p></details>
     </div>
   </section>
@@ -1388,7 +1429,7 @@ window.BLOOM_CONFIG = {
   facebook: '',                   /* full link */
   tiktok: '',                     /* handle or full link */
   email: '',
-  hours: '',                      /* e.g. 'Daily 10 AM – 10 PM' */
+  hours: 'Daily 10 AM – 11 PM',                      /* e.g. 'Daily 10 AM – 10 PM' */
   area: '',                       /* e.g. 'Delivering across Cairo & Giza' */
   posts: [],                      /* Instagram grid: [{img:'photos/1.jpg', url:'https://instagram.com/p/XXXX'}, ...] */
   reviews: []                     /* [{text:'Absolutely stunning!', name:'Sara'}, {img:'photos/review1.jpg'}] */
@@ -1409,6 +1450,7 @@ window.BLOOM_CONFIG = {
     } else bar.hidden = true;
   }
 
+  try{var ld0=document.querySelector('script[type="application/ld+json"]'),o0=JSON.parse(ld0.textContent);o0.openingHours='Mo-Su 10:00-23:00';ld0.textContent=JSON.stringify(o0);}catch(e){}
   /* socials */
   var soc = [];
   if(C.instagram) soc.push(['Instagram', link(C.instagram, 'https://instagram.com/')]);
@@ -1796,6 +1838,8 @@ document.querySelectorAll('.cz-chip,.cz-box-chip').forEach(function(c){
 <script>
 /* Floré Christmas: gentle snow, string lights, hat, holly, calm toggle */
 (function(){
+  var _n = new Date(), _m = _n.getMonth(), _d = _n.getDate();
+  if(!((_m === 10 && _d >= 15) || _m === 11 || (_m === 0 && _d <= 6))) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function snow(el, n, max){
     if(!el || reduce) return;
@@ -1861,6 +1905,163 @@ document.querySelectorAll('.cz-chip,.cz-box-chip').forEach(function(c){
   window.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive: true});
   b.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
   upd();
+})();
+</script>
+<script>
+(function(){
+  var q = [].map.call(document.querySelectorAll('#faq details'), function(d){
+    return {'@type':'Question', name:d.querySelector('summary').textContent.trim(), acceptedAnswer:{'@type':'Answer', text:d.querySelector('p').textContent.trim()}};
+  });
+  if(!q.length) return;
+  var t = document.createElement('script'); t.type = 'application/ld+json';
+  t.textContent = JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:q});
+  document.head.appendChild(t);
+})();
+</script>
+<script>
+/* First-order offer: one use per device; the real check is your WhatsApp number */
+(function(){
+  var K='flore-first-used', cb=document.getElementById('cz-first'); if(!cb) return;
+  var lab=cb.closest('.fl-offer'), pct=document.createElement('i'); pct.className='fl-pct'; pct.textContent='\u2212'+window.FloreOffer.pct+'%'; lab.appendChild(pct);
+  function lock(){
+    cb.checked=false; cb.disabled=true; window.FloreOffer.on=false; lab.classList.add('used');
+    lab.querySelector('b').textContent='Welcome offer used';
+    lab.querySelector('small').textContent='Thanks for ordering! This offer was for your first order only';
+    if(window.__floreRender) window.__floreRender(); if(window.FloreLang) window.FloreLang();
+  }
+  var used=false; try{used=localStorage.getItem(K)==='1'}catch(e){}
+  if(used) lock();
+  var ob=document.getElementById('cz-request-btn');
+  if(ob) ob.addEventListener('click',function(){
+    if(window.FloreOffer.on && window.FloreOffer.last>0){ try{localStorage.setItem(K,'1')}catch(e){} setTimeout(lock,700); }
+  });
+})();
+</script>
+<script>
+/* Idea cards (Subscription, Surprise Box, Anonymous Gift, Workshop): WhatsApp button */
+(function(){
+  var P=window.BLOOM_PHONE||'201233380667';
+  document.querySelectorAll('.idea-card').forEach(function(c){
+    var n=c.querySelector('h3').textContent.trim(), a=document.createElement('a');
+    a.className='btn btn-light idea-btn'; a.target='_blank'; a.rel='noopener'; a.textContent='Ask about this on WhatsApp';
+    a.href='https://wa.me/'+P+'?text='+encodeURIComponent('Hi Floré! I’d like to know more about: '+n+'\n\nMy name: \nMy budget / details: ');
+    c.appendChild(a);
+  });
+})();
+</script>
+<script>
+/* Arabic WhatsApp text, ج.م currency, mobile discount pill, open/closed badge */
+(function(){
+  var isAr=function(){return document.documentElement.lang==='ar'};
+  var MAP=[['Hi Floré! I’d like to order flowers 🌸','أهلاً فلوريه! عايز أطلب ورد 🌸'],['Hi Floré! I’d like the price and sizes for:','أهلاً فلوريه! عايز أعرف السعر والمقاسات لـ:'],['Hi Floré! I’d like to order:','أهلاً فلوريه! عايز أطلب:'],['Hi Floré! I’d like a custom box:','أهلاً فلوريه! عايز بوكس مخصّص:'],['Hi Floré! I’d like to know more about: ','أهلاً فلوريه! عايز أعرف أكتر عن: '],['My name: ','اسمي: '],['Delivery address: ','عنوان التوصيل: '],['Delivery date & time: ','ميعاد التوصيل: '],['Recipient phone: ','تليفون المستلم: '],['Card message (optional): ','رسالة الكارت (اختياري): '],['My budget / details: ','ميزانيتي / تفاصيل: '],['• Flowers: ','• الورد: '],['• Chocolate: ','• الشوكولاتة: '],['• Box size: ','• المقاس: '],['• Box colour: ','• لون البوكس: '],['• Total: ','• الإجمالي: '],['• Card style: ','• شكل الكارت: '],['• Card message: ','• رسالة الكارت: '],['Not selected','غير محدد'],['none selected','لم يتحدد']];
+  function waAr(u){ var i=u.indexOf('text='); if(!isAr()||u.indexOf('wa.me')<0||i<0) return u; var t; try{t=decodeURIComponent(u.slice(i+5))}catch(e){return u}
+    MAP.forEach(function(p){t=t.split(p[0]).join(p[1])}); return u.slice(0,i+5)+encodeURIComponent(t); }
+  window.FloreWA=waAr;
+  var _o=window.open; window.open=function(u){ var a=[].slice.call(arguments); if(typeof u==='string') a[0]=waAr(u); return _o.apply(window,a); };
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href*="wa.me"]'); if(!a) return;
+    var base=a.classList.contains('order-link')?a.href:(a.dataset.en||(a.dataset.en=a.href)); a.href=waAr(base); },true);
+  function conv(n){ var v=n.nodeValue; if(!v) return; var r=isAr()?v.replace(/EGP\s*([\d,]+(?:\.\d+)?)/g,'$1 ج.م'):v.replace(/([\d,]+(?:\.\d+)?) ج\.م/g,'EGP $1'); if(r!==v) n.nodeValue=r; }
+  function cur(root){ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n; while(n=w.nextNode()){ if(!/SCRIPT|STYLE/.test(n.parentNode.tagName)) conv(n); } }
+  function pill(){ var t=document.querySelector('.cz-total'),o=window.FloreOffer; if(t) t.dataset.pct=(o&&o.on&&o.last>0)?o.pct+'%':''; }
+  window.FloreCur=function(){ cur(document.body); pill(); };
+  new MutationObserver(function(ms){ if(isAr()) ms.forEach(function(m){ if(m.type==='characterData') conv(m.target); else m.addedNodes.forEach(function(n){ if(n.nodeType===3) conv(n); else if(n.nodeType===1) cur(n); }); }); pill(); }).observe(document.body,{childList:true,characterData:true,subtree:true});
+  var ha=document.querySelector('.hero-actions');
+  if(ha){ var b=document.createElement('div'); b.innerHTML='<i></i><span></span>'; ha.parentNode.insertBefore(b,ha); var st=null;
+    (function upd(){ var h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'numeric',hour12:false}).format(new Date())%24, on=h>=10&&h<23;
+      if(st!==on){ st=on; b.className='fl-open '+(on?'on':'off'); b.querySelector('span').textContent=on?'Open now · until 11 PM':'Closed now · opens at 10 AM'; if(window.FloreLang) window.FloreLang(); }
+      setTimeout(upd,60000); })(); }
+  pill();
+})();
+</script>
+<script>
+/* Arabic / English switch (RTL). Order messages to WhatsApp stay in English on purpose. */
+(function(){
+var AR={'Open now · until 11 PM':'مفتوح دلوقتي · لحد 11 بالليل','Closed now · opens at 10 AM':'مقفول دلوقتي · بنفتح 10 الصبح','What if a flower isn’t available?':'لو وردة مش متاحة؟','We’ll tell you on WhatsApp and suggest the closest alternative in colour and style before changing anything.':'هنقولك على واتساب ونقترح أقرب بديل في اللون والشكل قبل ما نغيّر أي حاجة.','How do I keep my flowers fresh?':'أحافظ على الورد طازة إزاي؟','Trim the stems at an angle, put the flowers in clean cool water, keep them away from direct sun and heat, and change the water every day or two.':'قصّ الساق بميل، وحط الورد في مية نضيفة باردة، وبعيد عن الشمس والحرارة، وغيّر المية كل يوم أو يومين.','Ask about this on WhatsApp':'اسأل عنها على واتساب','First order only · we verify your number on WhatsApp':'لأول طلب فقط · بنتأكد من رقمك على واتساب','Welcome offer used':'تم استخدام العرض الترحيبي','Thanks for ordering! This offer was for your first order only':'شكراً لطلبك! العرض كان لأول طلب بس','Skip to content':'تخطَّ إلى المحتوى','Home':'الرئيسية','Occasions':'المناسبات','Collection':'التشكيلة','Build Your Box':'صمّم بوكسك','Our Story':'حكايتنا','New Ideas':'أفكار جديدة','FAQ':'الأسئلة الشائعة','Contact':'تواصل معنا','Order Your Bouquet':'اطلب بوكيهك',
+'gifts worth telling ↓':'هدايا تستاهل الحكي ↓','One bouquet says':'بوكيه واحد بيقول','what words can’t.':'اللي الكلام مبيقدرش يقوله.',
+'Every bouquet is hand-arranged around the occasion and the person, paired with a handwritten card and a small, carefully chosen gift — for a birthday, an anniversary, or just a “thinking of you.”':'كل بوكيه بيتنسّق بإيد فنان على مقاس المناسبة والشخص، ومعاه كارت مكتوب بخط اليد وهدية صغيرة مختارة بعناية — لعيد ميلاد، أو ذكرى، أو "افتكرتك" وبس.',
+'Pick an Occasion':'اختار المناسبة','Browse the Collection':'تصفّح التشكيلة','Order on WhatsApp':'اطلب على واتساب','💬 Order on WhatsApp':'💬 اطلب على واتساب',
+'To Mama — thank you for everything.':'إلى ماما — شكراً على كل حاجة.','— with love ♥':'— بحب ♥',
+'Birthdays':'أعياد الميلاد','Anniversaries':'الذكرى السنوية','I’m sorry':'آسف','Thank you':'شكراً','New baby':'مولود جديد','Just because':'من غير سبب','Get well soon':'سلامتك',
+'step one':'الخطوة الأولى','What’s the':'إيه هي','occasion?':'المناسبة؟','Pick the moment, we’ll pick the flowers — and write the note.':'اختار اللحظة، وإحنا نختار الورد ونكتب الكارت.',
+'Love & Special Moments':'الحب واللحظات الخاصة','Thank You':'شكراً','General Gifting':'إهداء عام','— Floré, in our best handwriting':'— فلوريه، بأحلى خط إيد','We’d send:':'هنرسل:',
+'Playful, colorful arrangements with a greeting card and a sweet little treat.':'تنسيقات مبهجة وملوّنة مع كارت تهنئة وحاجة حلوة صغيرة.',
+'Luxe red and blush arrangements, with a handwritten note included.':'تنسيقات فاخرة بالأحمر والبينك مع كارت مكتوب بخط اليد.',
+'Soft white roses and baby’s breath — a thank-you that lasts.':'ورد أبيض ناعم وجيبسوفيلا — شكر يفضل فاكره.',
+'Gift boxes pairing flowers with chocolate or candles — for any reason, or none at all.':'بوكسات هدايا فيها ورد مع شوكولاتة أو شموع — لأي سبب أو من غير سبب.',
+'Another year older, another reason to spoil you.':'سنة كمان في عمرك، وسبب كمان ندلّعك.','I’d choose you in every bouquet, every time.':'كنت هختارك في كل بوكيه، كل مرة.','Small flowers. A very big thank-you.':'ورد صغير. وشكر كبير أوي.','No reason. Just you.':'من غير سبب. إنت وبس.',
+'hand-arranged, never the same twice':'تنسيق بإيد، ومفيش اتنين زي بعض','From Our':'من','Signature':'تشكيلتنا','Luxury red roses over a hidden drawer of gold-wrapped chocolates — pick your box shape':'ورد أحمر فاخر فوق درج مخفي فيه شوكولاتة بغلاف دهبي — اختار شكل البوكس',
+'Classic Box':'بوكس كلاسيك','Heart Box':'بوكس قلب','Quantity':'الكمية','Ask for price':'اسأل عن السعر',
+'roses, in every mood':'ورد لكل مزاج','Our':'تشكيلة','Rose':'الورد','Message us on WhatsApp for sizes and pricing — every bouquet is hand-arranged.':'كلمنا على واتساب للمقاسات والأسعار — كل بوكيه بيتنسّق بإيد.',
+'Red, white and blush roses in a woven basket with a satin ribbon you can personalise':'ورد أحمر وأبيض وبينك في سبت قش مع شريطة ساتان تقدر تخصّصها',
+'Pink and cream roses with soft blue flowers in natural jute wrap':'ورد بينك وكريمي مع زهور زرقاء ناعمة في تغليف جوت طبيعي',
+'A full dome of deep red roses in natural jute wrap':'قبة كاملة من الورد الأحمر الغامق في تغليف جوت طبيعي',
+'Pink, cream and fuchsia roses with blue flowers and a burgundy ribbon':'ورد بينك وكريمي وفوشيا مع زهور زرقاء وشريطة بوردو',
+'White roses and baby’s breath in cream jute with a satin bow':'ورد أبيض وجيبسوفيلا في جوت كريمي مع فيونكة ساتان',
+'Red and pink roses with pink carnations in a blush wrap':'ورد أحمر وبينك مع قرنفل بينك في تغليف بينك فاتح',
+'A classic bouquet of pink roses in soft sheer wrap':'بوكيه كلاسيك من الورد البينك في تغليف شفاف ناعم',
+'Pink lilies with white and pink roses in white organza':'ليلي بينك مع ورد أبيض وبينك في أورجانزا بيضا',
+'your box, your rules':'بوكسك، قوانينك','Build Your':'صمّم','Own':'بوكسك','Box':'بنفسك','Choose your flowers, your chocolate and your box — composed exactly the way you imagine it.':'اختار وردك وشوكولاتتك وبوكسك — متركّبين زي ما إنت متخيّل بالظبط.',
+'Welcome offer · 10% off your first order':'عرض ترحيبي · خصم 10% على أول طلب','Applied automatically below — tap to remove':'بيتطبّق تلقائياً تحت — اضغط لو عايز تلغيه',
+'Flowers':'الورد','Tap a flower to add it, then use + / − to choose how many (up to':'اضغط على الزهرة لإضافتها، وبعدين + / − لاختيار العدد (لحد',') · price per stem':') · السعر للعود',
+'Red Roses':'ورد أحمر','Pink Roses':'ورد بينك','White Roses':'ورد أبيض','Sunflowers':'عباد الشمس','Lilies':'ليلي','Mixed Wildflowers':'زهور برية مشكّلة','Poinsettia':'بونسيتيا','Pine & Berries':'صنوبر وتوت',
+'Chocolate':'الشوكولاتة','Tap a chocolate to add it, then use + / − to choose how many (up to':'اضغط على الشوكولاتة لإضافتها، وبعدين + / − لاختيار العدد (لحد',') · price per piece':') · السعر للقطعة',
+'Box Size':'مقاس البوكس','Pick one · a bigger box has room for more flowers and chocolate':'اختار واحد · البوكس الأكبر بيشيل ورد وشوكولاتة أكتر','Small':'صغير','Medium':'وسط','Large':'كبير','Base price':'السعر الأساسي',
+'Box Color':'لون البوكس','Pick one':'اختار واحد','White':'أبيض','Black':'أسود','Red':'أحمر','Blush Pink':'بينك فاتح','Kraft Brown':'بني كرافت','Christmas Green':'أخضر كريسماس',
+'Gift Card':'كارت الهدية','Optional · a handwritten card is free with every order. Pick a style, then write your message':'اختياري · الكارت المكتوب بخط اليد مجاني مع كل طلب. اختار الشكل واكتب رسالتك',
+'No card':'من غير كارت','Classic':'كلاسيك','Love':'حب','Birthday':'عيد ميلاد','Midnight':'منتصف الليل','Your Floré Box':'بوكس فلوريه بتاعك',
+'Card':'الكارت','Flowers price':'سعر الورد','Chocolate price':'سعر الشوكولاتة','Box price':'سعر البوكس','First-order offer':'عرض أول طلب','Total':'الإجمالي','Order This Box on WhatsApp':'اطلب البوكس ده على واتساب',
+'why people come back':'ليه الناس بترجعلنا','What Makes Us':'إيه اللي','Different':'بيميّزنا','One-of-a-Kind, Handmade':'قطعة واحدة، مصنوعة بإيد','Every bouquet is arranged by hand by a florist — no two are ever alike.':'كل بوكيه بينسّقه فنان ورد بإيده — ومفيش اتنين زي بعض.',
+'A Handwritten Card':'كارت بخط اليد','Write your message, and we\'ll transcribe it in beautiful handwriting — free with every order.':'اكتب رسالتك وإحنا ننقلها بخط إيد حلو — مجاناً مع كل طلب.',
+'Same-Day Delivery':'توصيل في نفس اليوم','Order by 3 PM and your bouquet arrives fresh the very same day.':'اطلب قبل 3 العصر والبوكيه يوصلك فريش في نفس اليوم.',
+'Same-day delivery':'توصيل في نفس اليوم',
+'coming soon, tell us what you’d love':'قريباً، قولنا إيه اللي نفسك فيه','New Ways to':'طرق جديدة','Delight':'للإبهار','A few ideas we\'re growing, beyond single bouquets':'شوية أفكار بنكبّرها، غير البوكيهات المفردة',
+'Flower Subscription':'اشتراك ورد','A fresh bouquet delivered weekly or monthly — perfect for offices, cafés, or a standing treat for someone you love.':'بوكيه فريش بيوصل أسبوعي أو شهري — مثالي للمكاتب والكافيهات، أو دلع ثابت لحد بتحبه.',
+'Surprise Box':'بوكس سوربرايز','Give us a budget and an occasion — our florist designs something one-of-a-kind, no catalog needed.':'قولنا الميزانية والمناسبة — وفنان الورد عندنا يصمم حاجة فريدة من غير كتالوج.',
+'Anonymous Gift':'هدية من مجهول','Send flowers without revealing who it\'s from — for a secret admirer or a quiet apology.':'ابعت ورد من غير ما تكشف اسمك — لمعجب سري أو اعتذار هادي.',
+'Arranging Workshop':'ورشة تنسيق ورد','A short hands-on session, in-store or online, where you learn to build a bouquet like ours.':'جلسة عملية قصيرة، في المحل أو أونلاين، تتعلم فيها تعمل بوكيه زي بتاعنا.',
+'three steps, zero stress':'ثلاث خطوات من غير توتر','How ordering':'الطلب','works':'بيتم إزاي','Pick your gift':'اختار هديتك','Choose a bouquet from the collection, or build your own box with flowers and chocolate.':'اختار بوكيه من التشكيلة، أو صمّم بوكسك بالورد والشوكولاتة.',
+'Send it on WhatsApp':'ابعته على واتساب','Your order is written for you — just tap send and add anything you want us to know.':'طلبك بيتكتب عنك — اضغط إرسال وضيف أي حاجة عايزنا نعرفها.',
+'We confirm & deliver':'نأكّد ونوصّل','We reply to confirm the details, then arrange your delivery.':'بنرد نأكّد التفاصيل، وبعدين ننظم التوصيل.',
+'before you order':'قبل ما تطلب','Delivery &':'التوصيل','payment':'والدفع','Everything is confirmed with you on WhatsApp before anything is charged.':'كل حاجة بتتأكد معاك على واتساب قبل ما أي مبلغ يتحصّل.',
+'Area & fee':'المنطقة والمصاريف','Send us the delivery address and we’ll confirm that we deliver there and the delivery fee.':'ابعتلنا عنوان التوصيل ونأكدلك إننا بنوصل هناك ومصاريف التوصيل.',
+'Payment':'الدفع','We share the payment options when we confirm your order — nothing is charged before that.':'بنبعتلك طرق الدفع وقت تأكيد الطلب — مفيش أي مبلغ بيتحصّل قبل كده.',
+'Changes':'التعديلات','Need a different date, address or card message? Tell us as early as you can and we’ll make it work.':'عايز تغيّر الميعاد أو العنوان أو رسالة الكارت؟ قولنا بدري قدر الإمكان وهنظبطها.',
+'kind words':'كلام حلو','Loved by':'بيحبّونا','our customers':'عملاءنا','fresh from our feed':'طازة من صفحتنا','Follow us on':'تابعنا على','Instagram':'إنستجرام','New arrangements, behind-the-scenes and real deliveries —':'تنسيقات جديدة، كواليس، وتوصيلات حقيقية —','Follow on Instagram':'تابعنا على إنستجرام',
+'good to know':'حاجات تهمّك','Questions,':'أسئلتكم،','answered':'وإجاباتنا',
+'How do I order?':'أطلب إزاي؟','Pick a bouquet or build your own box, then tap “Order on WhatsApp”. Your order is written for you — just add your name, delivery address and date, and send.':'اختار بوكيه أو صمّم بوكسك، وبعدين اضغط "اطلب على واتساب". طلبك بيتكتب عنك — ضيف اسمك وعنوان التوصيل والميعاد وابعت.',
+'Can I get it delivered the same day?':'ينفع يوصل في نفس اليوم؟','Yes — order by 3 PM and it arrives the same day.':'أيوه — اطلب قبل 3 العصر ويوصل في نفس اليوم.',
+'Is the handwritten card really free?':'الكارت بخط اليد مجاني فعلاً؟','Yes. Write your message and we’ll copy it by hand onto the card, free with every order.':'أيوه. اكتب رسالتك وإحنا ننسخها بإيدينا على الكارت، مجاناً مع كل طلب.',
+'Can I choose a heart-shaped box?':'ينفع أختار بوكس على شكل قلب؟','Yes. On the Red Love Box choose Classic Box or Heart Box. The heart-shaped box costs a little more.':'أيوه. في Red Love Box اختار كلاسيك أو قلب. بوكس القلب أغلى شوية.',
+'Can I design my own gift box?':'ينفع أصمم بوكس الهدية بنفسي؟','Of course — use “Build Your Own Box” to pick the flowers, chocolate, box colour and size, and see the total live.':'طبعاً — استخدم "صمّم بوكسك" واختار الورد والشوكولاتة ولون ومقاس البوكس، وشوف الإجمالي لحظياً.',
+'Can I send flowers without my name on them?':'ينفع أبعت ورد من غير اسمي؟','Tell us on WhatsApp that you’d like the gift to be anonymous and we’ll arrange it.':'قولنا على واتساب إنك عايز الهدية من مجهول وإحنا نظبطها.',
+'How much is delivery, and do you deliver to my area?':'التوصيل بكام، وبتوصلوا منطقتي؟','Send us the address on WhatsApp. We’ll confirm the area and the fee before you pay.':'ابعتلنا العنوان على واتساب. هنأكدلك المنطقة والمصاريف قبل ما تدفع.',
+'How can I pay?':'أدفع إزاي؟','We’ll share the payment options when we confirm your order.':'هنبعتلك طرق الدفع وقت تأكيد الطلب.',
+'Can I change or cancel my order?':'ينفع أعدّل أو ألغي طلبي؟','Message us as soon as possible and we’ll do our best — arrangements are made fresh, so earlier is easier.':'كلمنا في أقرب وقت وهنعمل اللي نقدر عليه — التنسيقات بتتعمل طازة، وكل ما كان أبكر كان أسهل.',
+'go on…':'يلا بقى…','Ready to':'جاهز','surprise':'تفاجئ','someone?':'حد؟','Message us on WhatsApp and we\'ll put together a bouquet that fits the occasion and your budget.':'كلمنا على واتساب وهنجهزلك بوكيه يناسب المناسبة وميزانيتك.',
+'Order':'اطلب','Order by 3 PM for same-day delivery':'اطلب قبل 3 العصر لتوصيل نفس اليوم','Explore':'استكشف','Follow':'تابعنا','Visit us':'زورنا','Daily 10 AM – 11 PM':'يومياً من 10 الصبح لـ 11 بالليل','© 2026 Floré — All rights reserved':'© 2026 فلوريه — جميع الحقوق محفوظة'};
+var ATT=['data-title','data-desc','data-msg'], orig=new WeakMap(), lang='en';
+function skip(p){return /^(cz-sum|cz-p-|cz-total|cz-disc|cz-card|xtxt|mood-)/.test(p.id||'')||p.matches('.product-body h3, script, style, noscript, text')||p.closest('svg')}
+function tr(t){var k=t.trim();if(AR[k])return t.replace(k,AR[k]);var m=k.match(/^Up to (\d+) of each$/);if(m)return t.replace(k,'لحد '+m[1]+' من كل نوع');m=k.match(/^View all (\d+) bouquets$/);if(m)return t.replace(k,'شوف كل الـ '+m[1]+' بوكيه');return t}
+function apply(l){
+  lang=l; var h=document.documentElement; h.lang=l; h.dir=l==='ar'?'rtl':'ltr';
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+  while(n=w.nextNode()){ if(!n.nodeValue.trim()||skip(n.parentElement))continue;
+    if(l==='ar'){ var b=orig.has(n)?orig.get(n):n.nodeValue; var r=tr(b); if(r!==b){orig.set(n,b);n.nodeValue=r;} }
+    else if(orig.has(n)){ n.nodeValue=orig.get(n); orig.delete(n); } }
+  document.querySelectorAll('.mood').forEach(function(b){ ATT.forEach(function(a){ var k='o'+a.slice(5); if(!b.dataset[k])b.dataset[k]=b.getAttribute(a); b.setAttribute(a,l==='ar'?(AR[b.dataset[k]]||b.dataset[k]):b.dataset[k]); }); });
+  var on=document.querySelector('.mood[aria-pressed="true"]'); if(on){ document.getElementById('mood-title').textContent=on.getAttribute('data-title'); document.getElementById('mood-desc').textContent=on.getAttribute('data-desc'); document.getElementById('mood-msg').textContent=on.getAttribute('data-msg'); }
+  var ta=document.getElementById('cz-card-text'); if(ta){ if(!ta.dataset.ph)ta.dataset.ph=ta.placeholder; ta.placeholder=l==='ar'?'اكتب رسالتك… (هننسخها بإيدينا على الكارت)':ta.dataset.ph; }
+  document.title=l==='ar'?'فلوريه — ورد وهدايا':'Floré — Flowers & Gifts';
+  btn.textContent=l==='ar'?'English':'العربية'; btn.setAttribute('lang',l==='ar'?'en':'ar');
+  try{localStorage.setItem('flore-lang',l)}catch(e){}
+  if(window.FloreCur)window.FloreCur();
+}
+var btn=document.createElement('button'); btn.type='button'; btn.className='lang-btn';
+var hd=document.querySelector('header'); hd.insertBefore(btn,hd.querySelector('.menu-btn')||hd.querySelector('.btn'));
+btn.addEventListener('click',function(){apply(lang==='ar'?'en':'ar')});
+window.FloreLang=function(){apply(lang)};
+var s=null; try{s=localStorage.getItem('flore-lang')}catch(e){}
+if(s==='ar'||(!s&&/^ar/i.test(navigator.language||'')))apply('ar'); else btn.textContent='العربية';
 })();
 </script>
 </body>
