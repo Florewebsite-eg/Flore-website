@@ -877,6 +877,11 @@ html .product-art .pimg{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .fl-insp:hover{transform:translateY(-2px); background:#F6EACB}
 @media (prefers-reduced-motion:reduce){ .fl-lb,.fl-lb figure,html .product-art .pimg{transition:none} html .product-card:hover .product-art .pimg{transform:none} }
 @media (hover:none){ footer a{display:inline-block; padding:11px 0; min-height:44px} footer li{margin:0} }
+header .btn{flex:none; white-space:nowrap}
+header .logo{flex:none}
+header .lang-btn{flex:none}
+@media (min-width:901px){ header nav{min-width:0; gap:clamp(10px,1.5vw,30px); letter-spacing:clamp(.04em,.12vw,.2em)} }
+@media (min-width:901px) and (max-width:1240px){ header .btn{display:none} }
 .lang-btn{font:700 14px 'Cairo',system-ui,sans-serif; background:transparent; color:inherit; border:1px solid rgba(194,161,90,.7); border-radius:999px; padding:8px 16px; cursor:pointer; white-space:nowrap; margin-inline:10px}
 .lang-btn:hover{background:rgba(194,161,90,.18)}
 html[lang=ar] body,html[lang=ar] button,html[lang=ar] textarea{font-family:'Cairo',system-ui,sans-serif}
