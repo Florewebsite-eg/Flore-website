@@ -882,6 +882,53 @@ header .logo{flex:none}
 header .lang-btn{flex:none}
 @media (min-width:901px){ header nav{min-width:0; gap:clamp(10px,1.5vw,30px); letter-spacing:clamp(.04em,.12vw,.2em)} }
 @media (min-width:901px) and (max-width:1240px){ header .btn{display:none} }
+#customize .ex-options{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+#customize .ex-chip{position:relative; display:flex; align-items:center; gap:10px; padding:13px 14px; border-radius:12px; border:1px solid rgba(22,41,31,.14); background:#FCFAF5; font-size:14px; line-height:1.25; cursor:pointer; user-select:none; transition:transform .18s, box-shadow .18s, border-color .18s, background .18s}
+#customize .ex-chip:hover{transform:translateY(-2px); border-color:var(--gold-d); box-shadow:0 10px 20px -12px rgba(14,26,19,.35)}
+#customize .ex-chip:focus-visible{outline:2px solid var(--gold-d); outline-offset:2px}
+#customize .ex-chip.selected{background:linear-gradient(180deg,#FCF4DC,#F6EACB); border-color:var(--gold-d); box-shadow:0 0 0 1px var(--gold-d), 0 12px 22px -14px rgba(138,106,28,.6); font-weight:700}
+#customize .ex-chip.selected::after{content:'\2713'; position:absolute; top:-8px; inset-inline-end:-6px; width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:var(--gold-d); color:#fff; font:700 11px var(--sans)}
+#customize .ex-ic{font-size:20px; line-height:1}
+@media (max-width:600px){ #customize .ex-options{grid-template-columns:repeat(2,1fr); gap:8px} #customize .ex-chip{padding:11px 10px; font-size:13px; gap:8px} }
+.cz-group:nth-child(6) h3::before{content:'6'}
+#customize .ex-ph{width:46px; height:46px; border-radius:10px; object-fit:cover; flex:none; border:1px solid rgba(194,161,90,.4)}
+#customize .ex-ic{width:46px; height:46px; border-radius:10px; display:grid; place-items:center; flex:none; color:#8A6A1C; background:linear-gradient(145deg,#FFF8E6,#F3E3B8); border:1px solid rgba(194,161,90,.4); transition:transform .25s}
+#customize .ex-chip:hover .ex-ic{transform:rotate(-6deg) scale(1.06)}
+#customize .ex-chip.selected .ex-ic{background:linear-gradient(145deg,#F6E3A8,#E4C46B); color:#5E470F}
+.cs-rose{background:#F9E1E6; color:#C2476A; border-color:#E7A9B8}
+.cs-gold{background:linear-gradient(145deg,#F6E3A8,#C8A04A); color:#5E470F; border-color:#B8923F}
+.cs-ramadan{background:#123D2E; color:#E8C778; border-color:#C2A15A}
+.cs-mom{background:#FDEBD9; color:#B9573C; border-color:#EDC7A5}
+.cs-grad{background:#1F2A4A; color:#E8C778; border-color:#C2A15A}
+.cs-baby{background:#DCEBF7; color:#4A7BA8; border-color:#A9C8E4}
+.cs-congrats{background:#EADCF5; color:#7A4FA3; border-color:#C9AEE0}
+.cs-well{background:#E3F3E8; color:#2F8A57; border-color:#A9D6B9}
+.cz-cardp.cs-ramadan p,.cz-cardp.cs-grad p{color:#F7F1E6}
+.cz-card-options{flex-wrap:wrap}
+/* ===== Gift cards: refined ===== */
+#customize .cz-card-options{display:grid; grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:20px 10px; margin-bottom:20px}
+#customize .cz-card-chip{display:flex; flex-direction:column; align-items:center; gap:9px; font-size:12.5px; line-height:1.25; text-align:center; color:#4a5a50; cursor:pointer; transition:color .15s}
+#customize .cz-card-chip.selected{color:#14251C; font-weight:700}
+#customize .cz-card-sw{position:relative; width:62px; height:84px; border-radius:6px; font-size:22px; box-shadow:0 10px 16px -10px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.6) inset; transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s}
+#customize .cz-card-sw::before{content:''; position:absolute; inset:5px; border:1px solid currentColor; opacity:.4; border-radius:3px; pointer-events:none}
+#customize .cz-card-sw::after{content:''; position:absolute; inset:0; border-radius:6px; background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,0) 46%,rgba(0,0,0,.08)); pointer-events:none}
+#customize .cz-card-sw.cs-none::before,#customize .cz-card-sw.cs-none::after{display:none}
+#customize .cz-card-chip:hover .cz-card-sw{transform:translateY(-5px) rotate(-3deg); box-shadow:0 18px 22px -12px rgba(0,0,0,.55)}
+#customize .cz-card-chip.selected .cz-card-sw{transform:translateY(-3px); box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--gold-d), 0 16px 20px -12px rgba(0,0,0,.55)}
+#customize .cz-cardp{padding:34px 30px 40px; border-radius:6px; border:1px solid rgba(0,0,0,.14); box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 2px 4px rgba(0,0,0,.25), 0 24px 40px -14px rgba(0,0,0,.6); transform:rotate(-1deg); transition:transform .3s}
+#customize .cz-cardp:hover{transform:rotate(0) translateY(-2px)}
+#customize .cz-cardp::before{inset:9px; border:1px solid currentColor; opacity:.35; border-radius:3px}
+#customize .cz-cardp-o{font-size:26px; margin-bottom:10px; text-shadow:0 1px 0 rgba(255,255,255,.4)}
+#customize .cz-cardp-o::after{content:''; display:block; width:46px; height:1px; margin:10px auto 0; background:currentColor; opacity:.5}
+#customize .cz-cardp p{font-size:28px; line-height:1.35}
+#customize .cz-cardp::after{content:'with love, Floré'; position:absolute; bottom:14px; left:0; right:0; text-align:center; font:italic 600 13px var(--serif); letter-spacing:.08em; color:currentColor; opacity:.7}
+html[lang=ar] #customize .cz-cardp::after{content:'مع حبي، فلوريه'; font-style:normal; letter-spacing:0; font-family:'Cairo',sans-serif}
+@media (prefers-reduced-motion:reduce){ #customize .cz-cardp,#customize .cz-card-sw{transition:none} }
+/* ===== review fixes ===== */
+@media (min-width:901px){ .hero-actions{display:grid; grid-template-columns:auto auto; justify-content:start; gap:14px} .hero-actions .btn-wa{grid-column:1/-1; justify-self:start} }
+.info-card .dl-ic{display:grid; place-items:center; width:54px; height:54px; margin:0 auto 14px; border-radius:50%; border:1px solid rgba(194,161,90,.6); background:linear-gradient(145deg,#FFF8E6,#F3E3B8); color:#8A6A1C; font-size:0}
+#customize .cz-nm{flex:1 1 0; min-width:0}
+#customize .cz-chip.selected .cz-q{margin-inline-start:auto}
 .lang-btn{font:700 14px 'Cairo',system-ui,sans-serif; background:transparent; color:inherit; border:1px solid rgba(194,161,90,.7); border-radius:999px; padding:8px 16px; cursor:pointer; white-space:nowrap; margin-inline:10px}
 .lang-btn:hover{background:rgba(194,161,90,.18)}
 html[lang=ar] body,html[lang=ar] button,html[lang=ar] textarea{font-family:'Cairo',system-ui,sans-serif}
@@ -1149,6 +1196,18 @@ html[lang=ar] .rc-track>*{direction:rtl}
             <div class="cz-box-chip" data-label="Christmas Green"><span class="cz-box-swatch" style="background:#14452F"></span>Christmas Green</div>
           </div>
         </div>
+        <div class="cz-group" id="cz-extras-group">
+          <h3>Extras</h3>
+          <p class="cz-hint">Optional · add a little something to the box</p>
+          <div class="ex-options" id="ex-options">
+            <div class="ex-chip" role="button" tabindex="0" aria-pressed="false" data-label="Teddy Bear"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="5"/><circle cx="35" cy="13" r="5"/><circle cx="13" cy="13" r="2" fill="#F6D98A" stroke="none"/><circle cx="35" cy="13" r="2" fill="#F6D98A" stroke="none"/><path d="M13 43c0-8 4.5-12 11-12s11 4 11 12z"/><circle cx="24" cy="20" r="11" fill="#FFF8E6"/><ellipse cx="24" cy="24.5" rx="4.8" ry="3.4" fill="#F6D98A"/><ellipse cx="24" cy="23" rx="1.7" ry="1.1" fill="currentColor" stroke="none"/><circle cx="19.5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="28.5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/></svg></span>Teddy Bear</div>
+            <div class="ex-chip" role="button" tabindex="0" aria-pressed="false" data-label="Necklace"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8c1 24 29 24 30 0" stroke-dasharray="0.1 3.2"/><path d="M9 8c1 24 29 24 30 0" stroke-width=".8" opacity=".5"/><path d="M24 29.5l4.6 6.6a5.2 5.2 0 1 1-9.2 0z" fill="#F6D98A"/><circle cx="24" cy="29" r="1.3" fill="currentColor" stroke="none"/></svg></span>Necklace</div>
+            <div class="ex-chip" role="button" tabindex="0" aria-pressed="false" data-label="Bracelet"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="26" rx="16" ry="9.5"/><ellipse cx="24" cy="26" rx="11.5" ry="5.8" stroke-width="1.1"/><circle cx="12.5" cy="30" r="1.7" fill="#F6D98A"/><circle cx="35.5" cy="30" r="1.7" fill="#F6D98A"/><path d="M24 38.5c-2.6-1.8-4-3-4-4.6a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 1.6-1.4 2.8-4 4.6z" fill="#F6D98A"/></svg></span>Bracelet</div>
+            <div class="ex-chip" role="button" tabindex="0" aria-pressed="false" data-label="Earrings"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="8" r="2.4"/><path d="M14 10.4V16"/><path d="M14 16l5.2 6.4L14 35l-5.2-12.6z" fill="#F6D98A"/><path d="M8.8 22.4h10.4" stroke-width="1"/><circle cx="34" cy="8" r="2.4"/><path d="M34 10.4V16"/><path d="M34 16l5.2 6.4L34 35l-5.2-12.6z" fill="#F6D98A"/><path d="M28.8 22.4h10.4" stroke-width="1"/></svg></span>Earrings</div>
+            <div class="ex-chip" role="button" tabindex="0" aria-pressed="false" data-label="Keychain"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="3" fill="#F6D98A"/><path d="M22 22l17 17"/><path d="M33 33l4-4M37.5 37.5l3.5-3.5"/></svg></span>Keychain</div>
+            <div class="ex-chip" role="button" tabindex="0" aria-pressed="false" data-label="Mini Greeting Card"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="11" width="34" height="26" rx="3.5"/><path d="M8 14l16 12.5L40 14"/><path d="M24 34c-3-2-4.6-3.4-4.6-5.2a2.5 2.5 0 0 1 4.6-1.3 2.5 2.5 0 0 1 4.6 1.3C28.6 30.6 27 32 24 34z" fill="#F6D98A"/></svg></span>Mini Greeting Card</div>
+          </div>
+        </div>
         <div class="cz-group">
           <h3>Gift Card</h3>
           <p class="cz-hint">Optional · a handwritten card is free with every order. Pick a style, then write your message</p>
@@ -1165,6 +1224,7 @@ html[lang=ar] .rc-track>*{direction:rtl}
         <div class="cz-row"><span>Chocolate</span><span id="cz-sum-chocolate">Not selected</span></div>
         <div class="cz-row"><span>Box Size</span><span id="cz-sum-size">Not selected</span></div>
         <div class="cz-row"><span>Box Color</span><span id="cz-sum-box">Not selected</span></div>
+        <div class="cz-row"><span>Extras</span><span id="cz-sum-extras">None</span></div>
         <div class="cz-row"><span>Card</span><span id="cz-sum-card">None</span></div>
         <div class="cz-row"><span>Flowers price</span><span id="cz-p-fl">EGP 0</span></div>
         <div class="cz-row"><span>Chocolate price</span><span id="cz-p-ch">EGP 0</span></div>
@@ -1237,10 +1297,10 @@ html[lang=ar] .rc-track>*{direction:rtl}
       <p class="section-sub">Everything is confirmed with you on WhatsApp before anything is charged.</p>
     </div>
     <div class="info-grid">
-      <div class="info-card"><b>🚚</b><h3>Same-day delivery</h3><p>Order by 3 PM and your bouquet arrives fresh the very same day.</p></div>
-      <div class="info-card"><b>📍</b><h3>Area &amp; fee</h3><p>Send us the delivery address and we’ll confirm that we deliver there and the delivery fee.</p></div>
-      <div class="info-card"><b>💳</b><h3>Payment</h3><p>We share the payment options when we confirm your order — nothing is charged before that.</p></div>
-      <div class="info-card"><b>✎</b><h3>Changes</h3><p>Need a different date, address or card message? Tell us as early as you can and we’ll make it work.</p></div>
+      <div class="info-card"><b class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></b><h3>Same-day delivery</h3><p>Order by 3 PM and your bouquet arrives fresh the very same day.</p></div>
+      <div class="info-card"><b class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></b><h3>Area &amp; fee</h3><p>Send us the delivery address and we’ll confirm that we deliver there and the delivery fee.</p></div>
+      <div class="info-card"><b class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h4"/></svg></b><h3>Payment</h3><p>We share the payment options when we confirm your order — nothing is charged before that.</p></div>
+      <div class="info-card"><b class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></b><h3>Changes</h3><p>Need a different date, address or card message? Tell us as early as you can and we’ll make it work.</p></div>
     </div>
   </section>
 
@@ -1297,7 +1357,7 @@ html[lang=ar] .rc-track>*{direction:rtl}
       <div><h4>Order</h4><a class="wa-link" href="https://wa.me/201233380667?text=Hi%20Flor%C3%A9%21%20I%E2%80%99d%20like%20to%20order%20flowers" id="f-wa" target="_blank" rel="noopener">WhatsApp</a><p>Order by 3 PM for same-day delivery</p></div>
       <div><h4>Explore</h4><a href="#occasions">Occasions</a><a href="#collection">Collection</a><a href="#customize">Build Your Box</a><a href="#faq">FAQ</a></div>
       <div id="f-follow" hidden><h4>Follow</h4><div id="f-social"></div></div>
-      <div id="f-info" hidden><h4>Visit us</h4><p id="f-hours"></p><p id="f-area"></p><a id="f-mail"></a></div>
+      <div id="f-info" hidden><h4>Hours</h4><p id="f-hours"></p><p id="f-area"></p><a id="f-mail"></a></div>
     </div>
     <p>© 2026 Floré — All rights reserved</p>
   </footer>
@@ -1768,7 +1828,7 @@ window.BLOOM_CONFIG = {
 <script>
 /* gift card: style + message */
 (function(){
-  var CARDS = [['No card','✕','none'], ['Classic','❦','classic'], ['Love','♥','love'], ['Birthday','✦','birthday'], ['Thank You','✿','thanks'], ['Midnight','☾','midnight']];
+  var CARDS = [['No card','✕','none'], ['Classic','❦','classic'], ['Love','♥','love'], ['Birthday','✦','birthday'], ['Thank You','✿','thanks'], ['Midnight','☾','midnight'],['Rose','❀','rose'],['Gold','✧','gold'],['Ramadan','☪︎','ramadan'],['Mother’s Day','❁','mom'],['Graduation','★︎','grad'],['Baby','☁︎','baby'],['Congrats','✺','congrats'],['Get Well','✚','well']];
   var st = window.BloomCard = { style: 'No card', text: '' };
   var opts = document.getElementById('cz-card-options'), ta = document.getElementById('cz-card-text'), cnt = document.getElementById('cz-card-count'),
       prev = document.getElementById('cz-cardp'), pt = document.getElementById('cz-cardp-t'), po = document.getElementById('cz-cardp-o'), sum = document.getElementById('cz-sum-card');
@@ -2087,11 +2147,12 @@ document.querySelectorAll('.cz-chip,.cz-box-chip').forEach(function(c){
 /* Arabic WhatsApp text, ج.م currency, mobile discount pill, open/closed badge */
 (function(){
   var isAr=function(){return document.documentElement.lang==='ar'};
-  var MAP=[['Hi Floré! I’d like to order flowers 🌸','أهلاً فلوريه! عايز أطلب ورد 🌸'],['Hi Floré! I’d like the price and sizes for:','أهلاً فلوريه! عايز أعرف السعر والمقاسات لـ:'],['Hi Floré! I’d like to order:','أهلاً فلوريه! عايز أطلب:'],['Hi Floré! I’d like a custom box:','أهلاً فلوريه! عايز بوكس مخصّص:'],['Hi Floré! I’d like to know more about: ','أهلاً فلوريه! عايز أعرف أكتر عن: '],['My name: ','اسمي: '],['Delivery address: ','عنوان التوصيل: '],['Delivery date & time: ','ميعاد التوصيل: '],['Recipient phone: ','تليفون المستلم: '],['Card message (optional): ','رسالة الكارت (اختياري): '],['My budget / details: ','ميزانيتي / تفاصيل: '],['• Flowers: ','• الورد: '],['• Chocolate: ','• الشوكولاتة: '],['• Box size: ','• المقاس: '],['• Box colour: ','• لون البوكس: '],['• Total: ','• الإجمالي: '],['• Card style: ','• شكل الكارت: '],['• Card message: ','• رسالة الكارت: '],['Not selected','غير محدد'],['none selected','لم يتحدد']];
+  var MAP=[['Hi Floré! I’d like to order flowers 🌸','أهلاً فلوريه! عايز أطلب ورد 🌸'],['Hi Floré! I’d like the price and sizes for:','أهلاً فلوريه! عايز أعرف السعر والمقاسات لـ:'],['Hi Floré! I’d like to order:','أهلاً فلوريه! عايز أطلب:'],['Hi Floré! I’d like a custom box:','أهلاً فلوريه! عايز بوكس مخصّص:'],['Hi Floré! I’d like to know more about: ','أهلاً فلوريه! عايز أعرف أكتر عن: '],['• Extras: ','• إضافات: '],['My name: ','اسمي: '],['Delivery address: ','عنوان التوصيل: '],['Delivery date & time: ','ميعاد التوصيل: '],['Recipient phone: ','تليفون المستلم: '],['Card message (optional): ','رسالة الكارت (اختياري): '],['My budget / details: ','ميزانيتي / تفاصيل: '],['• Flowers: ','• الورد: '],['• Chocolate: ','• الشوكولاتة: '],['• Box size: ','• المقاس: '],['• Box colour: ','• لون البوكس: '],['• Total: ','• الإجمالي: '],['• Card style: ','• شكل الكارت: '],['• Card message: ','• رسالة الكارت: '],['Not selected','غير محدد'],['none selected','لم يتحدد']];
+  function addEx(u){ var ex=window.FloreExtras&&window.FloreExtras(), i=u.indexOf('text='); if(!ex||!ex.length||i<0) return u; var t; try{t=decodeURIComponent(u.slice(i+5))}catch(e){return u} if(t.indexOf('custom box')<0) return u; t=t.replace(/(• Box colour: [^\n]*)/,'$1\n• Extras: '+ex.join(', ')); return u.slice(0,i+5)+encodeURIComponent(t); }
   function waAr(u){ var i=u.indexOf('text='); if(!isAr()||u.indexOf('wa.me')<0||i<0) return u; var t; try{t=decodeURIComponent(u.slice(i+5))}catch(e){return u}
     MAP.forEach(function(p){t=t.split(p[0]).join(p[1])}); return u.slice(0,i+5)+encodeURIComponent(t); }
   window.FloreWA=waAr;
-  var _o=window.open; window.open=function(u){ var a=[].slice.call(arguments); if(typeof u==='string') a[0]=waAr(u); return _o.apply(window,a); };
+  var _o=window.open; window.open=function(u){ var a=[].slice.call(arguments); if(typeof u==='string') a[0]=waAr(addEx(u)); return _o.apply(window,a); };
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href*="wa.me"]'); if(!a) return;
     var base=a.classList.contains('order-link')?a.href:(a.dataset.en||(a.dataset.en=a.href)); a.href=waAr(base); },true);
   function conv(n){ var v=n.nodeValue; if(!v) return; var r=isAr()?v.replace(/EGP\s*([\d,]+(?:\.\d+)?)/g,'$1 ج.م'):v.replace(/([\d,]+(?:\.\d+)?) ج\.م/g,'EGP $1'); if(r!==v) n.nodeValue=r; }
@@ -2142,19 +2203,36 @@ document.querySelectorAll('.cz-chip,.cz-box-chip').forEach(function(c){
   if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches) document.addEventListener('pointermove',function(e){
     var a=e.target.closest&&e.target.closest('.product-art'); if(!a) return; var r=a.getBoundingClientRect();
     a.style.setProperty('--tx',((e.clientX-r.left)/r.width-.5)*-14+'px'); a.style.setProperty('--ty',((e.clientY-r.top)/r.height-.5)*-14+'px'); },{passive:true});
-  /* 4. message inspiration */
+  /* 4. message inspiration (by card style) */
   var ta=document.getElementById('cz-card-text');
-  if(ta){ var EN=['Happy birthday! May your year bloom as beautifully as these roses.','Thank you for being you — you make every day brighter.','Thinking of you today and always. With all my love.','You deserve every flower in the world, so I picked these for you.','I’m sorry. I hope these flowers say what words can’t.','Congratulations! So proud of you.'],
-      AR=['كل سنة وإنت طيب! عقبال سنة تتفتح زي الورد ده.','شكراً إنك موجود — إنت بتخلّي كل يوم أحلى.','بفكر فيك النهارده وكل يوم. بحبك.','تستاهل كل ورد الدنيا، علشان كده اخترتلك ده.','آسف. نفسي الورد ده يقول اللي الكلام مبيقدرش يقوله.','مبروك! فخور بيك جداً.'], k=-1, b=document.createElement('button');
+  if(ta){ var MSG={"general": [["Thinking of you today and always.", "You make every day brighter.", "Just because you deserve flowers.", "For someone who means the world to me.", "Because you’re special to me.", "I’m sorry. I hope these flowers say what words can’t."], ["بفكر فيك النهارده وكل يوم.", "إنت بتخلّي كل يوم أحلى.", "من غير سبب… إنت تستاهل ورد.", "لأغلى حد على قلبي.", "علشان إنت مميز عندي.", "آسف. نفسي الورد ده يقول اللي الكلام مبيقدرش يقوله."]], "love": [["I’d choose you in every bouquet, every time.", "You’re my favorite person, today and always.", "Every rose here is a reason I love you.", "With you, every day feels like Valentine’s."], ["كنت هختارك في كل بوكيه، كل مرة.", "إنت أحب حد لقلبي، النهارده وكل يوم.", "كل وردة هنا سبب إني بحبك.", "معاك كل يوم زي عيد الحب."]], "birthday": [["Happy birthday! May your year bloom beautifully.", "Another year older, another reason to spoil you.", "Wishing you a day as lovely as you are.", "Happy birthday to someone truly special!"], ["كل سنة وإنت طيب! عقبال سنة تتفتح زي الورد.", "سنة كمان في عمرك، وسبب كمان ندلّعك.", "يوم حلو زي حلاوتك. كل سنة وإنت طيب.", "عيد ميلاد سعيد لأغلى حد!"]], "thanks": [["Small flowers. A very big thank-you.", "Thank you for always being there for me.", "Your kindness means more than you know.", "Thank you — you made my day."], ["ورد صغير. وشكر كبير أوي.", "شكراً إنك دايماً جنبي.", "طيبتك غالية عندي أكتر مما تتخيل.", "شكراً — إنت فرّحتني."]], "ramadan": [["Ramadan Kareem! May it bring you peace and joy.", "A blessed Ramadan to you and your loved ones.", "May your days and nights be full of light.", "Wishing you a month of love, faith and togetherness."], ["رمضان كريم! ربنا يجعله شهر خير وسلام عليك.", "رمضان مبارك عليك وعلى أهلك كلهم.", "أيامك ولياليك تبقى نور وفرحة.", "شهر كله محبة وإيمان ولمّة."]], "mom": [["Happy Mother’s Day! Thank you for everything.", "Mama, you’re the heart of our home.", "No flowers could ever thank you enough.", "To the best mom in the world, I love you."], ["عيد أم سعيد! شكراً على كل حاجة.", "ماما، إنتِ قلب البيت.", "مفيش ورد يقدر يشكرك كفاية.", "لأحلى أم في الدنيا، بحبك."]], "grad": [["Congratulations, graduate! So proud of you.", "Your hard work paid off. The best is yet to come.", "A new chapter begins — go shine.", "Mabrouk on your graduation!"], ["مبروك التخرج! فخور بيك جداً.", "تعبك جاب نتيجته. وأحلى لسه جاي.", "فصل جديد بيبدأ — روح اتألّق.", "ألف مبروك على التخرج!"]], "baby": [["Welcome to the world, little one!", "Congratulations on your precious new arrival.", "Wishing your family endless joy and love.", "A tiny miracle, a lifetime of happiness."], ["نوّرت الدنيا يا حبيبي!", "ألف مبروك على المولود الجديد!", "ربنا يبارك لكم فيه وتفرحوا بيه.", "معجزة صغيرة وسعادة العمر كله."]], "congrats": [["Congratulations! So proud of you.", "You earned every bit of this success.", "Here’s to new beginnings and big wins.", "Wishing you all the happiness you deserve."], ["مبروك! فخور بيك جداً.", "تستاهل كل نجاح وصلتله.", "لبدايات جديدة وإنجازات كبيرة.", "ربنا يسعدك زي ما إنت تستاهل."]], "well": [["Get well soon! Wishing you a speedy recovery.", "Sending you strength and warm wishes.", "Rest up — we’re all thinking of you.", "May every day bring you more health and sunshine."], ["سلامتك! ألف سلامة عليك.", "بعتلك قوة وأمنيات دافية.", "ارتاح — كلنا بنفكر فيك.", "كل يوم يرجّعلك صحتك وشمسك."]]}, CAT={'Love':'love','Rose':'love','Birthday':'birthday','Thank You':'thanks','Ramadan':'ramadan','Mother’s Day':'mom','Graduation':'grad','Baby':'baby','Congrats':'congrats','Get Well':'well'}, idx={}, b=document.createElement('button');
     b.type='button'; b.className='fl-insp'; b.textContent='✨ Inspire me'; ta.insertAdjacentElement('beforebegin',b);
-    b.addEventListener('click',function(){ var L=isAr()?AR:EN; k=(k+1)%L.length; ta.value=L[k]; ta.dispatchEvent(new Event('input',{bubbles:true})); ta.focus(); });
+    b.addEventListener('click',function(){ var st=(window.BloomCard&&window.BloomCard.style)||'', c=CAT[st]||'general', L=MSG[c][isAr()?1:0], key=c+(isAr()?'a':'e'); idx[key]=((idx[key]===undefined?-1:idx[key])+1)%L.length; ta.value=L[idx[key]]; ta.dispatchEvent(new Event('input',{bubbles:true})); ta.focus(); });
   }
+})();
+</script>
+<script>
+/* Extras (teddy bear and small gifts) */
+(function(){
+  var box=document.getElementById('ex-options'), out=document.getElementById('cz-sum-extras'), sel=[]; if(!box||!out) return;
+  function toggle(c){ var l=c.dataset.label, i=sel.indexOf(l); if(i<0) sel.push(l); else sel.splice(i,1); c.classList.toggle('selected',i<0); c.setAttribute('aria-pressed',i<0?'true':'false'); out.textContent=sel.length?sel.join(', '):'None'; }
+  box.addEventListener('click',function(e){ var c=e.target.closest('.ex-chip'); if(c) toggle(c); });
+  box.addEventListener('keydown',function(e){ var c=e.target.closest('.ex-chip'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); toggle(c); } });
+  window.FloreExtras=function(){ return sel.slice(); };
+})();
+</script>
+<script>
+/* tidy chip labels */
+(function(){
+  document.querySelectorAll('#customize .cz-chip').forEach(function(c){
+    [].slice.call(c.childNodes).forEach(function(n){ if(n.nodeType===3&&n.nodeValue.trim()){ var sp=document.createElement('span'); sp.className='cz-nm'; n.parentNode.insertBefore(sp,n); sp.appendChild(n); } });
+  });
 })();
 </script>
 <script>
 /* Arabic / English switch (RTL). Order messages to WhatsApp stay in English on purpose. */
 (function(){
-var AR={'✨ Inspire me':'✨ ألهمني','Close':'إغلاق','Hand-arranged':'تنسيق بإيد','Free handwritten card':'كارت بخط اليد مجاناً','Deep red roses in black wrap with a satin ribbon, plus a Patchi chocolate box':'ورد أحمر غامق في تغليف أسود مع شريطة ساتان، ومعاه علبة شوكولاتة باتشي','Red roses and greenery in a round gold box, with a plush teddy in a red sweater':'ورد أحمر وخضرة في بوكس دهبي مدوّر، مع دبدوب قطيفة لابس سويتر أحمر','Red and white roses with soft pink astilbe in rich burgundy paisley wrap':'ورد أحمر وأبيض مع أستيلب بينك ناعم في تغليف بيزلي بوردو فاخر','Open now · until 11 PM':'مفتوح دلوقتي · لحد 11 بالليل','Closed now · opens at 10 AM':'مقفول دلوقتي · بنفتح 10 الصبح','What if a flower isn’t available?':'لو وردة مش متاحة؟','We’ll tell you on WhatsApp and suggest the closest alternative in colour and style before changing anything.':'هنقولك على واتساب ونقترح أقرب بديل في اللون والشكل قبل ما نغيّر أي حاجة.','How do I keep my flowers fresh?':'أحافظ على الورد طازة إزاي؟','Trim the stems at an angle, put the flowers in clean cool water, keep them away from direct sun and heat, and change the water every day or two.':'قصّ الساق بميل، وحط الورد في مية نضيفة باردة، وبعيد عن الشمس والحرارة، وغيّر المية كل يوم أو يومين.','Ask about this on WhatsApp':'اسأل عنها على واتساب','First order only · we verify your number on WhatsApp':'لأول طلب فقط · بنتأكد من رقمك على واتساب','Welcome offer used':'تم استخدام العرض الترحيبي','Thanks for ordering! This offer was for your first order only':'شكراً لطلبك! العرض كان لأول طلب بس','Skip to content':'تخطَّ إلى المحتوى','Home':'الرئيسية','Occasions':'المناسبات','Collection':'التشكيلة','Build Your Box':'صمّم بوكسك','Our Story':'حكايتنا','New Ideas':'أفكار جديدة','FAQ':'الأسئلة الشائعة','Contact':'تواصل معنا','Order Your Bouquet':'اطلب بوكيهك',
+var AR={'Hours':'مواعيد العمل','Rose':'وردي','Gold':'دهبي','Ramadan':'رمضان','Mother’s Day':'عيد الأم','Graduation':'تخرج','Baby':'مولود','Congrats':'مبروك','Get Well':'سلامتك','Extras':'إضافات','Optional · add a little something to the box':'اختياري · ضيف حاجة صغيرة للبوكس','Teddy Bear':'دبدوب','Necklace':'سلسلة','Bracelet':'أسورة','Earrings':'حلق','Keychain':'ميدالية مفاتيح','Mini Greeting Card':'كارت تهنئة صغير','✨ Inspire me':'✨ ألهمني','Close':'إغلاق','Hand-arranged':'تنسيق بإيد','Free handwritten card':'كارت بخط اليد مجاناً','Deep red roses in black wrap with a satin ribbon, plus a Patchi chocolate box':'ورد أحمر غامق في تغليف أسود مع شريطة ساتان، ومعاه علبة شوكولاتة باتشي','Red roses and greenery in a round gold box, with a plush teddy in a red sweater':'ورد أحمر وخضرة في بوكس دهبي مدوّر، مع دبدوب قطيفة لابس سويتر أحمر','Red and white roses with soft pink astilbe in rich burgundy paisley wrap':'ورد أحمر وأبيض مع أستيلب بينك ناعم في تغليف بيزلي بوردو فاخر','Open now · until 11 PM':'مفتوح دلوقتي · لحد 11 بالليل','Closed now · opens at 10 AM':'مقفول دلوقتي · بنفتح 10 الصبح','What if a flower isn’t available?':'لو وردة مش متاحة؟','We’ll tell you on WhatsApp and suggest the closest alternative in colour and style before changing anything.':'هنقولك على واتساب ونقترح أقرب بديل في اللون والشكل قبل ما نغيّر أي حاجة.','How do I keep my flowers fresh?':'أحافظ على الورد طازة إزاي؟','Trim the stems at an angle, put the flowers in clean cool water, keep them away from direct sun and heat, and change the water every day or two.':'قصّ الساق بميل، وحط الورد في مية نضيفة باردة، وبعيد عن الشمس والحرارة، وغيّر المية كل يوم أو يومين.','Ask about this on WhatsApp':'اسأل عنها على واتساب','First order only · we verify your number on WhatsApp':'لأول طلب فقط · بنتأكد من رقمك على واتساب','Welcome offer used':'تم استخدام العرض الترحيبي','Thanks for ordering! This offer was for your first order only':'شكراً لطلبك! العرض كان لأول طلب بس','Skip to content':'تخطَّ إلى المحتوى','Home':'الرئيسية','Occasions':'المناسبات','Collection':'التشكيلة','Build Your Box':'صمّم بوكسك','Our Story':'حكايتنا','New Ideas':'أفكار جديدة','FAQ':'الأسئلة الشائعة','Contact':'تواصل معنا','Order Your Bouquet':'اطلب بوكيهك',
 'gifts worth telling ↓':'هدايا تستاهل الحكي ↓','One bouquet says':'بوكيه واحد بيقول','what words can’t.':'اللي الكلام مبيقدرش يقوله.',
 'Every bouquet is hand-arranged around the occasion and the person, paired with a handwritten card and a small, carefully chosen gift — for a birthday, an anniversary, or just a “thinking of you.”':'كل بوكيه بيتنسّق بإيد فنان على مقاس المناسبة والشخص، ومعاه كارت مكتوب بخط اليد وهدية صغيرة مختارة بعناية — لعيد ميلاد، أو ذكرى، أو "افتكرتك" وبس.',
 'Pick an Occasion':'اختار المناسبة','Browse the Collection':'تصفّح التشكيلة','Order on WhatsApp':'اطلب على واتساب','💬 Order on WhatsApp':'💬 اطلب على واتساب',
@@ -2216,7 +2294,7 @@ var AR={'✨ Inspire me':'✨ ألهمني','Close':'إغلاق','Hand-arranged'
 'How can I pay?':'أدفع إزاي؟','We’ll share the payment options when we confirm your order.':'هنبعتلك طرق الدفع وقت تأكيد الطلب.',
 'Can I change or cancel my order?':'ينفع أعدّل أو ألغي طلبي؟','Message us as soon as possible and we’ll do our best — arrangements are made fresh, so earlier is easier.':'كلمنا في أقرب وقت وهنعمل اللي نقدر عليه — التنسيقات بتتعمل طازة، وكل ما كان أبكر كان أسهل.',
 'go on…':'يلا بقى…','Ready to':'جاهز','surprise':'تفاجئ','someone?':'حد؟','Message us on WhatsApp and we\'ll put together a bouquet that fits the occasion and your budget.':'كلمنا على واتساب وهنجهزلك بوكيه يناسب المناسبة وميزانيتك.',
-'Order':'اطلب','Order by 3 PM for same-day delivery':'اطلب قبل 3 العصر لتوصيل نفس اليوم','Explore':'استكشف','Follow':'تابعنا','Visit us':'زورنا','Daily 10 AM – 11 PM':'يومياً من 10 الصبح لـ 11 بالليل','© 2026 Floré — All rights reserved':'© 2026 فلوريه — جميع الحقوق محفوظة'};
+'Order':'اطلب','Order by 3 PM for same-day delivery':'اطلب قبل 3 العصر لتوصيل نفس اليوم','Explore':'استكشف','Follow':'تابعنا','Hours':'زورنا','Daily 10 AM – 11 PM':'يومياً من 10 الصبح لـ 11 بالليل','© 2026 Floré — All rights reserved':'© 2026 فلوريه — جميع الحقوق محفوظة'};
 var ATT=['data-title','data-desc','data-msg'], orig=new WeakMap(), lang='en';
 function skip(p){return /^(cz-sum|cz-p-|cz-total|cz-disc|cz-card|xtxt|mood-)/.test(p.id||'')||p.matches('.product-body h3, script, style, noscript, text')||p.closest('svg')}
 function tr(t){var k=t.trim();if(AR[k])return t.replace(k,AR[k]);var m=k.match(/^Up to (\d+) of each$/);if(m)return t.replace(k,'لحد '+m[1]+' من كل نوع');m=k.match(/^View all (\d+) bouquets$/);if(m)return t.replace(k,'شوف كل الـ '+m[1]+' بوكيه');m=k.match(/^Order within (\d+)h (\d+)m for same-day delivery$/);if(m)return t.replace(k,'اطلب خلال '+m[1]+' ساعة و'+m[2]+' دقيقة لتوصيل نفس اليوم');return t}
